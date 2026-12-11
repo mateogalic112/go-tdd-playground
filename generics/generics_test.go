@@ -1,6 +1,7 @@
 package generics
 
 import (
+	"strings"
 	"testing"
 
 	"example.com/hello/integers"
@@ -64,6 +65,25 @@ func TestFind(t *testing.T) {
 		})
 		AssertTrue(t, found)
 		AssertEqual(t, firstEvenNumber, 2)
+	})
+
+	type Person struct {
+		Name string
+	}
+
+	t.Run("Find the best programmer", func(t *testing.T) {
+		people := []Person{
+			{Name: "Kent Beck"},
+			{Name: "Martin Fowler"},
+			{Name: "Mateo Galić"},
+		}
+
+		king, found := integers.Find(people, func(p Person) bool {
+			return strings.Contains(p.Name, "Mateo")
+		})
+
+		AssertTrue(t, found)
+		AssertEqual(t, king, Person{Name: "Mateo Galić"})
 	})
 }
 
