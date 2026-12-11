@@ -23,16 +23,13 @@ func SumAll(slicesOfNumbers ...[]int) []int {
 }
 
 func SumAllTails(slicesOfNumbers ...[]int) []int {
-	var sums []int
-	for _, numbers := range slicesOfNumbers {
-		if len(numbers) == 0 {
-			sums = append(sums, 0)
+	sumTail := func(acc, x []int) []int {
+		if len(x) == 0 {
+			return append(acc, 0)
 		} else {
-
-			tail := numbers[1:]
-			sums = append(sums, Sum(tail))
+			tail := x[1:]
+			return append(acc, Sum(tail))
 		}
 	}
-
-	return sums
+	return Reduce(slicesOfNumbers, sumTail, []int{})
 }
