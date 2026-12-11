@@ -1,6 +1,10 @@
 package generics
 
-import "testing"
+import (
+	"testing"
+
+	"example.com/hello/integers"
+)
 
 func TestAssertFunctions(t *testing.T) {
 	t.Run("asserting on integers", func(t *testing.T) {
@@ -11,6 +15,15 @@ func TestAssertFunctions(t *testing.T) {
 	t.Run("asserting on strings", func(t *testing.T) {
 		AssertEqual(t, "hello", "hello")
 		AssertNotEqual(t, "hello", "Grace")
+	})
+}
+
+func TestReduce(t *testing.T) {
+	t.Run("multiplication of all elements", func(t *testing.T) {
+		multiply := func(x, y int) int {
+			return x * y
+		}
+		AssertEqual(t, integers.Reduce([]int{1, 2, 3}, multiply, 1), 6)
 	})
 }
 
