@@ -25,6 +25,13 @@ func TestReduce(t *testing.T) {
 		}
 		AssertEqual(t, integers.Reduce([]int{1, 2, 3}, multiply, 1), 6)
 	})
+
+	t.Run("concatenete strings", func(t *testing.T) {
+		concatenete := func(x, y string) string {
+			return x + y
+		}
+		AssertEqual(t, integers.Reduce([]string{"a", "b", "c"}, concatenete, ""), "abc")
+	})
 }
 
 func AssertEqual[T comparable](t *testing.T, got, want T) {
