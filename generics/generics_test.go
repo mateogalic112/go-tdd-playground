@@ -35,21 +35,24 @@ func TestReduce(t *testing.T) {
 }
 
 func TestBadBank(t *testing.T) {
-	transactions := []integers.Transaction{
-		{
-			From: "Chris",
-			To:   "Riya",
-			Sum:  100,
-		},
-		{
-			From: "Adil",
-			To:   "Chris",
-			Sum:  25,
-		},
+	var (
+		riya  = integers.Account{Name: "Riya", Balance: 100}
+		chris = integers.Account{Name: "Chris", Balance: 75}
+		adil  = integers.Account{Name: "Adil", Balance: 200}
+
+		transactions = []integers.Transaction{
+			integers.NewTransaction(chris, riya, 100),
+			integers.NewTransaction(adil, chris, 25),
+		}
+	)
+
+	newBalanceFor := func(account integers.Account) float64 {
+		return integers.NewBalanceFor(account, transactions).Balance
 	}
-	AssertEqual(t, integers.BalanceFor(transactions, "Riya"), 100)
-	AssertEqual(t, integers.BalanceFor(transactions, "Chris"), -75)
-	AssertEqual(t, integers.BalanceFor(transactions, "Adil"), -25)
+
+	AssertEqual(t, newBalanceFor(riya), 200)
+	AssertEqual(t, newBalanceFor(chris), 0)
+	AssertEqual(t, newBalanceFor(adil), 175)
 }
 
 func AssertEqual[T comparable](t *testing.T, got, want T) {
