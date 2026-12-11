@@ -1,11 +1,16 @@
 package integers
 
-func Sum(numbers []int) int {
-	sum := 0
-	for _, number := range numbers {
-		sum += number
+func Reduce[A any](collection []A, f func(A, A) A, initValue A) A {
+	var result = initValue
+	for _, x := range collection {
+		result = f(result, x)
 	}
-	return sum
+	return result
+}
+
+func Sum(numbers []int) int {
+	add := func(acc, x int) int { return acc + x }
+	return Reduce(numbers, add, 0)
 }
 
 func SumAll(slicesOfNumbers ...[]int) []int {
