@@ -51,6 +51,15 @@ func BalanceFor(transactions []Transaction, name string) float64 {
 	return Reduce(transactions, adjustBalance, 0.0)
 }
 
+func Find[A any](items []A, predicate func(A) bool) (value A, found bool) {
+	for _, v := range items {
+		if predicate(v) {
+			return v, true
+		}
+	}
+	return
+}
+
 func Sum(numbers []int) int {
 	add := func(acc, x int) int { return acc + x }
 	return Reduce(numbers, add, 0)
